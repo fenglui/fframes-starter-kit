@@ -1,0 +1,13 @@
+# Cargo walks up parent directories, so video subprojects created anywhere under
+# this kit share one target directory and one install root.
+[build]
+target-dir = "shared-target"
+
+[install]
+root = ".deps"
+
+# Relative to the parent of .cargo/config.toml (the kit root), so the kit stays relocatable.
+# No `force = true`: an explicit env var from env.ps1 / env.sh takes precedence.
+[env]
+FFMPEG_DIR = { value = ".deps/ffmpeg", relative = true }
+FFMPEG_BINARIES_CACHE = { value = ".deps/ffmpeg-cache", relative = true }

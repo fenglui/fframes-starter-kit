@@ -1,0 +1,4 @@
+# Git export / archive exclusions
+# Keep source archives light: generated demo1 fframes project and raw VO assets are regenerable.
+projects/demo1/neon-tetra-laser-fframes/ export-ignore
+projects/demo1/vo/ export-ignore

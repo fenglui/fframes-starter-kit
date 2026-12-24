@@ -1,0 +1,20 @@
+# Downloaded / staged immutable dependencies (FFmpeg, Skia, Rust toolchain, CLI)
+.deps/
+
+# Shared Cargo build cache (changes per project; excluded from release packages)
+shared-target/
+*.mp4
+strip.png
+frames/
+
+# Release archives
+*.zip
+*.tar.gz
+
+# Demo1 generated fframes project & raw VO assets (regenerable; docs/requirements stay tracked)
+projects/demo1/neon-tetra-laser-fframes/
+projects/demo1/vo/
+
+# OS junk
+.DS_Store
+Thumbs.db
