@@ -17,6 +17,12 @@ $Excludes = @(
     '--exclude=./shared-target',
     '--exclude=./.deps/rustup-init.exe',
     '--exclude=./.deps/.tmp-ffmpeg',
+    '--exclude=./.deps/cargo/registry',
+    '--exclude=./projects/demo1/neon-tetra-laser-fframes',
+    '--exclude=./projects/demo1/vo',
+    '--exclude=./projects/demo1/*.mp4',
+    '--exclude=./*.mp4',
+    '--exclude=./strip.png',
     '--exclude=./.package-stage',
     '--exclude=./smoke-video'
 )

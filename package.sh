@@ -17,11 +17,18 @@ ZIP="$(cd "$(dirname "$KIT_ROOT")" && pwd)/fframes-starter-kit-v1.5.0-${OS}-${AR
 if command -v zip >/dev/null 2>&1; then
     (cd "$KIT_ROOT" && zip -q -r "$ZIP" . \
         -x './.git/*' './shared-target/*' './.deps/rustup-init*' \
-           './.deps/.tmp-ffmpeg/*' './.package-stage/*' './smoke-video/*')
+           './.deps/.tmp-ffmpeg/*' './.deps/cargo/registry/*' \
+           './projects/demo1/neon-tetra-laser-fframes/*' './projects/demo1/vo/*' \
+           './projects/demo1/*.mp4' './*.mp4' './strip.png' \
+           './.package-stage/*' './smoke-video/*')
 else
     (cd "$KIT_ROOT" && tar -a -cf "$ZIP" \
         --exclude='./.git' --exclude='./shared-target' \
         --exclude='./.deps/rustup-init*' --exclude='./.deps/.tmp-ffmpeg' \
+        --exclude='./.deps/cargo/registry' \
+        --exclude='./projects/demo1/neon-tetra-laser-fframes' \
+        --exclude='./projects/demo1/vo' \
+        --exclude='./projects/demo1/*.mp4' --exclude='./*.mp4' --exclude='./strip.png' \
         --exclude='./.package-stage' --exclude='./smoke-video' .)
 fi
 echo "Created $ZIP"
